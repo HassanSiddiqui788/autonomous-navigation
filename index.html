@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Autonomous Navigation Radar</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="radar-fullscreen-container">
+    <canvas id="radar-canvas"></canvas>
+
+    <!-- Optional Compass Ring / Indicators embedded in canvas or overlay -->
+    <div class="heading-indicator">N</div>
+  </div>
+
+  <!-- Fullscreen Collision Alert (Hidden by default) -->
+  <div id="collision-alert" class="alert-overlay">
+    <div class="alert-box">
+      <div class="alert-icon">⚠️</div>
+      <div class="alert-text">COLLISION ALERT</div>
+      <div class="alert-sub" id="collision-dist">DISTANCE: 45m</div>
+    </div>
+  </div>
+
+  <script type="module" src="/main.js"></script>
+</body>
+
+</html>

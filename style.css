@@ -1,0 +1,113 @@
+:root {
+  --bg-dark: #050a10;
+  /* Very deep blue/black */
+  --radar-line: rgba(0, 255, 128, 0.4);
+  --radar-glow: rgba(0, 255, 128, 0.2);
+  --text-main: #b0c4de;
+  --alert-red: #ff3333;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+canvas {
+  display: block;
+  /* 3D Canvas in background (optional, likely hidden by fullscreen radar if not transparent) */
+  /* If we want 3D scene visible behind, keep standard flow. If user wants JUST RADAR UI on black screen, we style body background opaque. */
+  /* User said "standalone radar system interface... dark theme". Let's assume on top of 3D or replaces it. 
+     Since main.js appends renderer, it's usually fullscreen. 
+     We will float the dashboard on top. */
+}
+
+.radar-fullscreen-container {
+  position: absolute;
+  width: 50vh;
+  height: 50vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+  right: 15px;
+  bottom: 20px;
+}
+
+#radar-canvas {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 20, 40, 0.95) 0%, rgba(0, 10, 20, 1) 90%);
+  border: 4px solid #3366cc;
+  /* Outer bezel */
+  box-shadow: 0 0 50px rgba(0, 200, 255, 0.1);
+}
+
+.heading-indicator {
+  position: absolute;
+  top: 10px;
+  color: #00ffcc;
+  font-weight: bold;
+  font-size: 24px;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 5px 10px;
+  border-radius: 4px;
+}
+
+/* ALERTS */
+.alert-overlay {
+  display: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 100;
+  pointer-events: none;
+}
+
+.alert-box {
+  background: rgba(50, 0, 0, 0.9);
+  border: 4px solid var(--alert-red);
+  padding: 30px 60px;
+  text-align: center;
+  box-shadow: 0 0 50px var(--alert-red);
+  animation: pulse-alert 0.5s infinite alternate;
+}
+
+.alert-icon {
+  font-size: 48px;
+  margin-bottom: 10px;
+}
+
+.alert-text {
+  font-size: 32px;
+  font-weight: 900;
+  color: white;
+  margin-bottom: 10px;
+}
+
+.alert-sub {
+  font-size: 24px;
+  color: yellow;
+}
+
+@keyframes pulse-alert {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0.8;
+    transform: scale(0.95);
+  }
+}
